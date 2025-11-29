@@ -1,6 +1,7 @@
 # Historical-Algebraic-State-Theory-HAST-
 A conceptual mathematics system where value and history are inseparable. TMT treats each mathematical object as a timeline of transformations rather than a disposable path toward a simplified result. The goal is to model equations as evolving states instead of static outcomes.
 
+````markdown
 # Historical Algebraic State Theory (HAST)
 **Tagline:** Math that remembers.
 
@@ -8,45 +9,65 @@ A conceptual mathematics system where value and history are inseparable. TMT tre
 
 ## 1. What is HAST?
 
-Historical Algebraic State Theory (HAST) is a proposed mathematical framework where:
+Historical Algebraic State Theory (HAST) is a mathematical framework where
 
 > **An expression is not defined only by its final value, but by the complete sequence of transformations that produced it.**
 
-In standard mathematics:
+In standard mathematics, the chain
 
-- `6/14 + 1/7`  
-- `6/14 + 2/14`  
-- `8/14`  
-- `4/7`  
+```text
+6/14 + 1/7
+→ 6/14 + 2/14
+→ 8/14
+→ 4/7
+````
 
-are all treated as “the same thing” once simplification is done.  
-The **history** is discarded; only the final form matters.
+is eventually collapsed to just:
 
-In HAST, that entire chain is the object:
+```text
+4/7
+```
 
-> `⟨ 4/7 | 6/14 + 1/7 → 6/14 + 2/14 → 8/14 → 4/7 ⟩`
+All intermediate forms are treated as disposable. The **history** is not part of the object.
 
-The **value** and the **history** are inseparable.  
-The equation is no longer just a snapshot – it is a **timeline.**
+In HAST, that entire chain *is* the object:
+
+```text
+⟨ 4/7 | 6/14 + 1/7 → 6/14 + 2/14 → 8/14 → 4/7 ⟩
+```
+
+The **value** and the **history** are inseparable.
+An equation is no longer just a snapshot – it is a **timeline.**
 
 ---
 
 ## 2. Motivation
 
-Classical math is intentionally **history-erasing**:
+Classical mathematics is intentionally **history-erasing**:
 
-- Equality collapses all equivalent forms into one identity.
-- The route taken (what was tried, reversed, simplified, or factored) is treated as irrelevant.
-- When something breaks (undefined, singularity, contradiction), the *cause* is often invisible from the final form.
+* Equality collapses all equivalent forms into one identity.
+* The route taken (what was tried, reversed, simplified, or factored) is treated as irrelevant.
+* When something breaks (undefined, singularity, contradiction, leaving the domain), the *cause* is often invisible from the final form.
 
-For **precision, auditability, and structural understanding**, this is a loss:
+For many contexts, that is enough.
 
-- If a “planet” (a variable or expression) **collapses** (e.g. becomes undefined, diverges, or leaves the current domain), the **forensic trail** matters.
-- We care not just that `x = 9`, but **how** the system forced `x` to become 9, and what alternative histories existed.
+But if we care about:
 
-HAST is an attempt to formalize:
+* precision and auditability,
+* structural understanding,
+* reversibility and forensics,
+* stability and failure modes,
 
-> **Expressions as historical states, not ahistorical values.**
+then the *path* matters just as much as the final state.
+
+Intuitively:
+
+* A “planet” (a variable or expression) can **collapse** (become undefined, diverge, or leave the current number system).
+* To understand *why*, we need the full **trajectory** of operations that built it.
+
+HAST formalizes the idea that:
+
+> **Expressions are historical states, not ahistorical values.**
 
 ---
 
@@ -58,213 +79,281 @@ In HAST, every mathematical object is a pair:
 
 Where:
 
-- **Value** = the current numerical / symbolic form (what classical math keeps).
-- **History** = an ordered list of transformation steps that produced this state.
+* **Value**: the current numerical or symbolic expression (what classical math keeps).
+* **History**: an ordered list of labeled transformation steps that produced this value.
 
-A single state might be written as:
+We write a state as:
 
 ```text
 ⟨ V | H ⟩
-Where:
-
-V = current expression (e.g. 4/7, x = 9, (3x - 8 = 19)),
-
-H = sequence of labeled steps from an initial origin.
-⟨ 4/7 | start: 6/14 + 1/7
-          → step1: 6/14 + 2/14
-          → step2: 8/14
-          → step3: 4/7 ⟩
-          Two states may have:
-
-the same value but different history,
-
-or different values but related history.
-
-In HAST, those are not identical objects.
-          
 ```
-4. Equality in HAST
 
-We distinguish two levels of equality:
+* `V` = current expression (e.g. `4/7`, `x = 9`, `3x - 8 = 19`).
+* `H` = sequence of steps from some origin.
 
-4.1 Value Equality (≡)
+Example:
 
+```text
+⟨ 4/7 |
+    origin: 6/14 + 1/7
+    → step1: 6/14 + 2/14
+    → step2: 8/14
+    → step3: 4/7 ⟩
+```
+
+Two states may:
+
+* share the same value but have different histories, or
+* share structural similarities in history even if the final values differ.
+
+In HAST, **value equality does not automatically imply identity.**
+
+---
+
+## 4. Equality in HAST
+
+HAST distinguishes at least two layers of equality.
+
+### 4.1 Value Equality (`≡`)
+
+```text
 ⟨ V₁ | H₁ ⟩ ≡ ⟨ V₂ | H₂ ⟩
-iff V₁ and V₂ are equal in the classical sense (same numeric/symbolic value).
+```
 
-Example:⟨ 4/7 | path A ⟩ ≡ ⟨ 4/7 | path B ⟩
+iff `V₁` and `V₂` are equal in the classical sense
+(same numeric/symbolic value, under the chosen semantics).
+
+Example:
+
+```text
+⟨ 4/7 | path A ⟩ ≡ ⟨ 4/7 | path B ⟩
+```
+
 Same value, different histories.
 
-4.2 Historical Equality (≡ₕ)
+### 4.2 Historical Equality (`≡ₕ`)
 
+```text
 ⟨ V₁ | H₁ ⟩ ≡ₕ ⟨ V₂ | H₂ ⟩
-iff both:
+```
 
-V₁ = V₂ (value equality), and
+iff:
 
-H₁ and H₂ are the same history (up to defined equivalence of paths).
+* `V₁` and `V₂` are classically equal, **and**
+* `H₁` and `H₂` are equivalent as histories (same steps, or the same path up to a chosen notion of equivalence).
 
-This is the strong equality in HAST.
+`≡ₕ` is the **strong identity** in HAST.
+Classical equality corresponds to `≡`; HAST promotes `≡ₕ` to first-class status.
 
-In classical math, only something like ≡ exists.
-HAST promotes ≡ₕ to first-class status.
-5. Axiom 1 — No State Without History
+---
 
-Axiom 1 (Historical Attachment):
+## 5. Axiom 1 — Historical Attachment
 
-Every state in HAST must carry an explicit, non-empty history.
-No value exists “out of nowhere.”
+**Axiom 1 (Historical Attachment):**
 
-This means:
+> **Every state in HAST carries an explicit, non-empty history.
+> No value exists without a recorded origin.**
 
-There is no “bare 4/7.”
+There is no “bare `4/7`” in isolation.
+There is only:
 
-There is only ⟨ 4/7 | H ⟩, where H records how 4/7 came to exist in this context.
+```text
+⟨ 4/7 | origin: 4/7 ⟩
+```
 
-The initial “origin” can be tagged, for example, as:
-origin: given 4/7
-to represent a starting point in a derivation. Even that origin is explicitly logged.
-6. Operations in HAST
-6.1 General Rule: Operations Extend History
+or some richer origin:
 
-Given a state:S = ⟨ V | H ⟩
-and an operation op that transforms V → V' in classical math,
-in HAST we define:op(S) = ⟨ V' | H ⧺ [op: V → V'] ⟩
-Where:
+```text
+⟨ 4/7 | origin: 6/14 + 1/7 → … → 4/7 ⟩
+```
 
-H ⧺ [...] means “append this step to the history.”
+Even a given constant must specify how it enters the system (e.g. “assumed,” “measured,” “defined”).
 
-Example (simple algebra):
+---
 
-Start:S₀ = ⟨ 3x - 8 = 19 | origin: 3x - 8 = 19 ⟩
-Apply +8 to both sides:S₁ = ⟨ 3x = 27 | origin: 3x - 8 = 19
-                     → step1: (+8 both sides) 3x - 8 = 19 → 3x = 27 ⟩
-Apply /3:S₂ = ⟨ x = 9 | origin: 3x - 8 = 19
-                    → step1: (+8 both sides) ...
-                    → step2: (/3 both sides) 3x = 27 → x = 9 ⟩
-Here, all three states are different in HAST, even though classical math only cares about the final x = 9.
-7. Collapse, Failure, and “Exploding Planets”
+## 6. Operations in HAST
 
-In many situations, a classical expression “dies”:
+### General Rule: Operations Extend History
 
-division by zero,
+Let
 
-contradictions (0 = 1),
+```text
+S = ⟨ V | H ⟩
+```
 
-leaving the domain (no real solutions),
+be a state, and let `op` be an operation that, in classical math, transforms `V` into `V'`.
 
-divergence to infinity.
+In HAST:
 
-In classical math, you only see the final failure (undefined, ∞, no solution).
+```text
+op(S) = ⟨ V' | H ⧺ [op: V → V'] ⟩
+```
 
-In HAST, a failed or collapsed state still carries its full history:⟨ undefined | origin: 1/(x - 5)
-               → step1: substitute x = 5
-               → step2: 1/(5 - 5) = 1/0 (collapse) ⟩
-The “planet exploding and scattering debris” is formally represented by:
+where `H ⧺ [...]` means “append this step to the history”.
 
-a terminal state with a failure flag plus full ancestry.
+#### Example: Solving a Linear Equation
 
-this allows forensic analysis and potentially reversing or reinterpreting the path.
-8. Relationship to Existing Mathematics
+Start:
 
-HAST is not a replacement for classical algebra or calculus.
-Instead, it wraps them in an additional layer:
+```text
+S₀ = ⟨ 3x - 8 = 19 |
+        origin: 3x - 8 = 19 ⟩
+```
 
-Classical math:
+Apply `+8` to both sides:
 
-works with values and identities.
+```text
+S₁ = ⟨ 3x = 27 |
+        origin: 3x - 8 = 19
+        → step1: (+8 both sides) 3x - 8 = 19 → 3x = 27 ⟩
+```
 
-HAST:
+Apply `/3` to both sides:
 
-works with values + histories.
+```text
+S₂ = ⟨ x = 9 |
+        origin: 3x - 8 = 19
+        → step1: (+8 both sides) …
+        → step2: (/3 both sides) 3x = 27 → x = 9 ⟩
+```
 
-Connections:
+Classical math collapses this to the single statement `x = 9`.
+HAST keeps all intermediate states as distinct objects, with explicit lineage.
 
-Proof assistants store derivation trees, but history is metadata, not the object.
+---
 
-Category theory focuses on transformations but typically compresses composites into single arrows.
+## 7. Collapse, Failure, and “Exploding Planets”
 
-Homotopy Type Theory treats equality as paths, but does not enforce full step-by-step lineage as the core representation.
+Some expressions *fail* in classical mathematics:
 
-Reversible computation allows reversing steps but doesn’t require permanent storage of the full trail.
+* division by zero,
+* contradictions such as `0 = 1`,
+* no solution in the current domain (e.g. no real roots),
+* divergence (`→ ∞`).
 
-HAST’s distinctive stance:
+In HAST, a failure is still a well-formed state with a history:
 
-The full transformation lineage is a required part of every object’s identity.
-No simplification step has the right to erase the past.
-9. Current Status and Roadmap
+```text
+⟨ undefined |
+    origin: 1/(x - 5)
+    → step1: substitute x = 5
+    → step2: 1/(5 - 5) = 1/0 (collapse) ⟩
+```
 
-This repository is a concept and structure draft, not a finished theory.
+The “planet exploding and throwing its fragments” corresponds to:
 
-Planned components:
+* a terminal state (failure or collapse),
+* with full ancestry intact for forensic analysis or reinterpretation.
 
-axioms/
+This makes it possible to:
 
-Axiom 1: Historical Attachment
+* see exactly which decision caused the collapse,
+* reverse the chain up to a safe point,
+* or embed the failed history into a larger theory (e.g. extending from reals to complex numbers).
 
-Axiom 2: Composition of Histories
+---
 
-Axiom 3: Historical Equality vs Value Equality
+## 8. Relationship to Existing Mathematics
 
-notation/
+HAST does **not** replace classical algebra or calculus.
+Instead, it wraps them in an additional structural layer:
 
-Suggested notations for states, histories, steps, failure states.
+* Classical math works with **values and identities**.
+* HAST works with **values + histories**.
 
-examples/
+Some conceptual relatives:
 
-Fractions under HAST
+* **Proof assistants / type theory**
+  Store derivation trees, but normally treat history as metadata, not as the mathematical object itself.
+* **Category theory**
+  Emphasizes transformations (morphisms), but often compresses composites into single arrows, ignoring fine-grained path history.
+* **Homotopy Type Theory**
+  Treats equality as paths, but does not mandate full, step-by-step lineage for every expression.
+* **Reversible computation**
+  Ensures steps can be reversed, but does not require that all histories are permanently attached as identity.
 
-Linear equations under HAST
+HAST takes a stronger position:
 
-Simple dynamical updates with history
+> **The full transformation lineage is part of the object’s identity.
+> No simplification step is allowed to erase the past.**
 
-comparisons/
+---
 
-HAST vs classical algebra
+## 9. Repository Structure
 
-HAST vs proof logs
+Planned and active structure for this project:
 
-HAST vs reversible computation
+* `axioms/`
+  Formal statements of the core principles of HAST, including:
 
-The goal is to gradually:
+  * Axiom 1: Historical Attachment
+  * Axiom 2: Composition of Histories
+  * Axiom 3: Historical Equality vs Value Equality
+* `notation/`
+  Suggested notation for:
 
-Formalize precise definitions (objects, morphisms, equality).
+  * states `⟨ V | H ⟩`,
+  * history chains,
+  * failure states,
+  * composition of histories.
+* `examples/`
+  Worked examples in:
 
-Define operations (addition, multiplication, substitution, limits) on historical states.
+  * fractions under HAST,
+  * linear equations under HAST,
+  * simple iterative/dynamical updates with recorded history.
+* `comparisons/`
+  Short notes comparing HAST with:
 
-Explore whether HAST can be framed as:
+  * classical algebra and calculus,
+  * proof logs and derivation trees,
+  * reversible computation and trace systems.
 
-a category,
+The repository will evolve as more examples, axioms, and connections are added.
 
-a type theory,
+---
 
-or a new algebraic structure.
+## 10. License
 
-10. License
+This project is licensed under the **MIT License**.
 
-Choose your preferred license here, e.g.:
+You are free to:
 
-MIT for maximum openness, or
+* use,
+* modify,
+* distribute,
+* and build upon
 
-CC BY-SA 4.0 for conceptual/theoretical work.
+the contents of this repository, subject to the terms in [`LICENSE`](LICENSE).
 
-(Placeholder: LICENSE to be decided.)
+---
 
-11. Contribution
+## 11. Contributing
 
-This is an exploratory framework.
+Contributions are welcome.
 
-If you want to propose examples, create a file under examples/.
+Possible contribution types:
 
-If you want to propose axioms or formal rules, open an issue or PR under axioms/.
+* **Examples**
+  Add files under `examples/` that show how ordinary algebra, fractions, or early calculus look when rewritten in HAST form.
+* **Axioms and Rules**
+  Propose refinements or extensions under `axioms/`, such as:
 
-If you know of prior art that already formalizes “history as part of identity,” reference and compare it in comparisons/.
+  * rules for merging histories,
+  * rules for branching and joining timelines,
+  * criteria for historical equivalence.
+* **Comparisons and Prior Art**
+  If you know of related work (in logic, category theory, type theory, reversible computing, etc.), document it in `comparisons/` and explain similarities and differences.
 
-The core invariant to preserve:
+Core invariant to preserve:
 
-Do not collapse away the past.
-Every state must remember where it came from.
+> **Do not collapse away the past.
+> Every state must remember where it came from.**
 
+```
 ::contentReference[oaicite:0]{index=0}
+```
+
+
 
 
